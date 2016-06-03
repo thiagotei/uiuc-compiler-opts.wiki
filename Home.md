@@ -1,5 +1,7 @@
 # Welcome
 
+Link to [Install Rose on BW](https://bitbucket.org/thiagotei/rose-dev/wiki/Rose%20Installation).
+
 Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
 
 ## Wiki features
