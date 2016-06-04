@@ -66,7 +66,7 @@ class Rose(Package):
 * {{{spack load boost@1.53.0%gcc@4.8.2}}}
 * {{{git clone}}}
 * {{{cd src-git; ./build}}}
-* {{{cd ../obj-git; ./configure —with-prefix=/path/to/tools —with-boost=‘get the path from spack find -p boost@1.53.0%gcc@4.4.7'}}}
+* {{{cd ../obj-git; ./configure —with-prefix=/path/to/tools —with-boost=‘get the path from spack find -p boost@1.53.0%gcc@4.8.2'}}}
 * {{{export LD_LIBRARY_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.53.0-dwgvdaz4vknfjdzmzebx3r5y2rto2jbg/lib:/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server}}}
 * {{{make -j4}}}
 * {{{make install}}}
