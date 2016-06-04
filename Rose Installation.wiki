@@ -59,7 +59,7 @@ class Rose(Package):
 * {{{spack install jdk%gcc@4.8.2}}}
 * {{{spack load jdk%gcc@4.8.2}}}
 * {{{spack install boost@1.53.0%gcc@4.8.2}}}
-* {{{spack load boost@1.53}}}
+* {{{spack load boost@1.53.0%gcc@4.8.2}}}
 * {{{git clone}}}
 * {{{cd src-git; ./build}}}
 * {{{cd ../obj-git; ./configure —with-prefix=/path/to/tools —with-boost=‘get the path from spack find -p boost@1.53.0%gcc@4.4.7'}}}
