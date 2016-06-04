@@ -58,6 +58,10 @@ class Rose(Package):
 * {{{module load gcc/4.8.2; spack compiler find}}}  (to add it to the config file, do it only in 1st time)
 * {{{spack install jdk%gcc@4.8.2}}}
 * {{{spack load jdk%gcc@4.8.2}}}
+* {{{spack install automake%gcc@4.8.2}}}
+* {{{spack load automake%gcc@4.8.2}}}
+* {{{spack install autoconf%gcc@4.8.2}}}
+* {{{spack load autoconf%gcc@4.8.2}}}
 * {{{spack install boost@1.53.0%gcc@4.8.2}}}
 * {{{spack load boost@1.53.0%gcc@4.8.2}}}
 * {{{git clone}}}
