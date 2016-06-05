@@ -69,6 +69,7 @@ class Rose(Package):
 * {{{cd ../obj-git; ./configure —with-prefix=/path/to/tools —with-boost=‘get the path from spack find -p boost@1.53.0%gcc@4.8.2'}}}
 **{{{../src-git/configure --prefix=/scratch/sciteam/santosfa/tools --withboost=/mnt/c/scratch/sciteam/santosfa/spack/opt/spack/linux-x86_64/gcc-4.8.2/boost-1.53.0-skshz7chtlnbrwikrkgwjzvxfnbfvylj}}}
 * {{{export LD_LIBRARY_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.53.0-dwgvdaz4vknfjdzmzebx3r5y2rto2jbg/lib:/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server}}}
+** {{{export LD_LIBRARY_PATH=/mnt/a/u/sciteam/santosfa/scratch/tools/build/obj/src/.libs:/opt/java/jdk1.8.0_51/jre/lib/amd64/server}}}
 * {{{make -j4}}}
 * {{{make install}}}
 
