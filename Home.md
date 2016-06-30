@@ -4,41 +4,33 @@ Link to [Install Rose on BW](https://bitbucket.org/thiagotei/rose-dev/wiki/Rose%
 
 Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
 
-## Wiki features
-
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
-
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
-
 Go ahead and try:
 
 ```
 $ git clone https://thiagotei@bitbucket.org/thiagotei/rose-dev.git/wiki
 ```
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+## How to build and compile
 
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
+### Build
+The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```PATH/lib``` and
+includes are ```PATH/include```. 
 
 ```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
+cmake -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
 ```
 
+Example:
+```
+mkdir $HOME/rose-dev/build
+cd $HOME/rose-dev/build
+cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn ..
+```
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
+In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 
+### Compile 
 
-Have fun!
+After build:
+
+```make```
