@@ -33,4 +33,4 @@ In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 
 After build:
 
-```make```
+```make``` or ```make VERBOSE=1``` to see detailed compilation.
