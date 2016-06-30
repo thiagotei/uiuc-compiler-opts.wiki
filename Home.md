@@ -13,8 +13,8 @@ $ git clone https://thiagotei@bitbucket.org/thiagotei/rose-dev.git/wiki
 ## How to build and compile
 
 ### Build
-The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```PATH/lib``` and
-includes are ```PATH/include```. 
+The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```<path>/lib``` and
+includes are ```<path>/include```. 
 
 ```
 cmake -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
