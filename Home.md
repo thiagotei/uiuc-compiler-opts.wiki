@@ -34,3 +34,80 @@ In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 After build:
 
 ```make``` or ```make VERBOSE=1``` to see detailed compilation.
+
+## How to use the transformations
+
+### Loop Unrolling
+
+Just add the annotation `#pragma uiuc_unroll <factor>` before the loop to be unrolled. 
+Example:
+```
+int main()
+{
+  int m = 10, p = 10, q = 10, c, d, k, sum = 0;
+  int first[10][10], second[10][10], multiply[10][10];
+
+    for (c = 0; c < m; c++) {
+      for (d = 0; d < q; d++) {
+#pragma uiuc_unroll 3 
+        for (k = 0; k < p; k++) {
+          sum = sum + first[c][k]*second[k][d];
+        }
+        printf("%d\t", sum);
+        multiply[c][d] = sum;
+        sum = 0;
+      }
+    }
+   return 0;
+}
+```
+
+### Loop Tiling
+
+Just add the annotation `#pragma uiuc_tiling <loop> <factor>` before the loop to be tiled. 
+Example:
+```
+int main()
+{
+  int m = 10, p = 10, q = 10, c, d, k, sum = 0;
+  int first[10][10], second[10][10], multiply[10][10];
+
+#pragma uiuc_tiling 3 10 
+    for (c = 0; c < m; c++) {
+      for (d = 0; d < q; d++) {
+        for (k = 0; k < p; k++) {
+          sum = sum + first[c][k]*second[k][d];
+        }
+        printf("%d\t", sum);
+        multiply[c][d] = sum;
+        sum = 0;
+      }
+    }
+    return 0;
+}
+```
+
+### Loop interchange
+
+Just add the annotation `#pragma uiuc_tiling <loop depth> <index of the combination based on the loop depth>` before the loop to interchange. 
+Example:
+```
+int main()
+{
+  int m = 10, p = 10, q = 10, c, d, k, sum = 0;
+  int first[10][10], second[10][10], multiply[10][10];
+
+#pragma uiuc_interchange 3 3 
+    for (c = 0; c < m; c++) {
+      for (d = 0; d < q; d++) {
+        for (k = 0; k < p; k++) {
+          sum = sum + first[c][k]*second[k][d];
+        }
+        printf("%d\t", sum);
+        multiply[c][d] = sum;
+        sum = 0;
+      }
+    }
+    return 0;
+}
+```
