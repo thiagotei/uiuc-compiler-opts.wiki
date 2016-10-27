@@ -63,7 +63,17 @@ int main()
 ```
 
 ### Loop Tiling
+Options: `./loopTiling -rose:tiling:enable_debug`
 
+#### Fortran
+Just add the one of the annotations below: 
+```
+!$ uiuc_tiling <loop> <factor>
+c$ uiuc_tiling <loop> <factor>
+*$ uiuc_tiling <loop> <factor>
+```
+
+#### C
 Just add the annotation `#pragma uiuc_tiling <loop> <factor>` before the loop to be tiled. 
 Example:
 ```
