@@ -38,18 +38,28 @@ After build:
 ## How to use the transformations
 
 ### Loop Unrolling
+Options: `./loopUnroll -rose:unroll:enable_debug`
 
-Just add the annotation `#pragma uiuc_unroll <factor>` before the loop to be unrolled. 
-Example:
+#### Fortran
+Just add the one of the annotations below: 
+```
+!$ uiuc_unroll <factor> <loop> 
+c$ uiuc_unroll <factor> <loop> 
+*$ uiuc_unroll <factor> <loop> 
+```
+#### C
+Just add the annotation `#pragma uiuc_unroll <factor> <loop>` before the loop to be unrolled. 
+Example unrolling the 2nd loop (index variable d) 3 times:
+
 ```
 int main()
 {
   int m = 10, p = 10, q = 10, c, d, k, sum = 0;
   int first[10][10], second[10][10], multiply[10][10];
 
+#pragma uiuc_unroll 3 2
     for (c = 0; c < m; c++) {
       for (d = 0; d < q; d++) {
-#pragma uiuc_unroll 3 
         for (k = 0; k < p; k++) {
           sum = sum + first[c][k]*second[k][d];
         }
