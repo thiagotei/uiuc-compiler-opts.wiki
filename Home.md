@@ -41,14 +41,14 @@ After build:
 Options: `./loopUnroll -rose:unroll:enable_debug`
 
 #### Fortran
-Just add the one of the annotations below: 
+Just add the one of the annotations below just above the loop nest: 
 ```
 !$ uiuc_unroll <factor> <loop> 
 c$ uiuc_unroll <factor> <loop> 
 *$ uiuc_unroll <factor> <loop> 
 ```
 #### C
-Just add the annotation `#pragma uiuc_unroll <factor> <loop>` before the loop to be unrolled. 
+Just add the annotation `#pragma uiuc_unroll <loop> <factor>` before the loop nest to be unrolled. 
 Example unrolling the 2nd loop (index variable d) 3 times:
 
 ```
@@ -57,7 +57,7 @@ int main()
   int m = 10, p = 10, q = 10, c, d, k, sum = 0;
   int first[10][10], second[10][10], multiply[10][10];
 
-#pragma uiuc_unroll 3 2
+#pragma uiuc_unroll 2 3
     for (c = 0; c < m; c++) {
       for (d = 0; d < q; d++) {
         for (k = 0; k < p; k++) {
@@ -72,11 +72,46 @@ int main()
 }
 ```
 
+### Loop StripMine
+Options: `./loopStripMine -rose:stripmine:enable_debug`
+
+#### Fortran
+Just add the one of the annotations below just above the loop nest: 
+```
+!$ uiuc_stripmine <loop> <factor>
+c$ uiuc_stripmine <loop> <factor>
+*$ uiuc_stripmine <loop> <factor>
+```
+
+#### C
+Just add the annotation `#pragma uiuc_stripmine <loop> <factor>` before the loop nest to be strip-mined. 
+Example:
+```
+int main()
+{
+  int m = 10, p = 10, q = 10, c, d, k, sum = 0;
+  int first[10][10], second[10][10], multiply[10][10];
+
+#pragma uiuc_stripmine 3 10 
+    for (c = 0; c < m; c++) {
+      for (d = 0; d < q; d++) {
+        for (k = 0; k < p; k++) {
+          sum = sum + first[c][k]*second[k][d];
+        }
+        printf("%d\t", sum);
+        multiply[c][d] = sum;
+        sum = 0;
+      }
+    }
+    return 0;
+}
+```
+
 ### Loop Tiling
 Options: `./loopTiling -rose:tiling:enable_debug`
 
 #### Fortran
-Just add the one of the annotations below: 
+Just add the one of the annotations below just above the loop nest: 
 ```
 !$ uiuc_tiling <loop> <factor>
 c$ uiuc_tiling <loop> <factor>
@@ -84,7 +119,7 @@ c$ uiuc_tiling <loop> <factor>
 ```
 
 #### C
-Just add the annotation `#pragma uiuc_tiling <loop> <factor>` before the loop to be tiled. 
+Just add the annotation `#pragma uiuc_tiling <loop> <factor>` before the loop nest to be tiled. 
 Example:
 ```
 int main()
@@ -109,7 +144,16 @@ int main()
 
 ### Loop interchange
 
-Just add the annotation `#pragma uiuc_tiling <loop depth> <index of the combination based on the loop depth>` before the loop to interchange. 
+#### Fortran
+Just add the one of the annotations below just above the loop nest: 
+```
+!$ uiuc_interchange <loop> <combination>
+c$ uiuc_interchange <loop> <combination>
+*$ uiuc_interchange <loop> <combination>
+```
+
+#### C
+Just add the annotation `#pragma uiuc_interchange <loop depth> <index of the combination based on the loop depth>` before the loop nest to interchange. 
 Example:
 ```
 int main()
