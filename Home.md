@@ -36,7 +36,7 @@ After build:
 ```make``` or ```make VERBOSE=1``` to see detailed compilation.
 
 ## How to use the transformations
-
+-----
 ### Loop Unrolling
 Options: `./loopUnroll -rose:unroll:enable_debug`
 
@@ -71,7 +71,7 @@ int main()
    return 0;
 }
 ```
-
+-----
 ### Loop StripMine
 Options: `./loopStripMine -rose:stripmine:enable_debug`
 
@@ -106,7 +106,7 @@ int main()
     return 0;
 }
 ```
-
+-----
 ### Loop Tiling
 Options: `./loopTiling -rose:tiling:enable_debug`
 
@@ -141,19 +141,21 @@ int main()
     return 0;
 }
 ```
-
+-----
 ### Loop interchange
+
+Options: ./loopInterchange -rose:interchange:enable_debug
 
 #### Fortran
 Just add the one of the annotations below just above the loop nest: 
 ```
-!$ uiuc_interchange <loop> <combination>
-c$ uiuc_interchange <loop> <combination>
-*$ uiuc_interchange <loop> <combination>
+!$ uiuc_interchange <loop> < order >
+c$ uiuc_interchange <loop> < order >
+*$ uiuc_interchange <loop> < order >
 ```
 
 #### C
-Just add the annotation `#pragma uiuc_interchange <loop depth> <index of the combination based on the loop depth>` before the loop nest to interchange. 
+Just add the annotation `#pragma uiuc_interchange <order>` before the loop nest to interchange. The loop next indices start from 0. The order must reflect the full depth of the loop nest below of the annotation.
 Example:
 ```
 int main()
@@ -161,7 +163,7 @@ int main()
   int m = 10, p = 10, q = 10, c, d, k, sum = 0;
   int first[10][10], second[10][10], multiply[10][10];
 
-#pragma uiuc_interchange 3 3 
+#pragma uiuc_interchange 2,3,1
     for (c = 0; c < m; c++) {
       for (d = 0; d < q; d++) {
         for (k = 0; k < p; k++) {
@@ -175,3 +177,4 @@ int main()
     return 0;
 }
 ```
+-----
