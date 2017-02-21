@@ -155,7 +155,7 @@ c$ uiuc_interchange <loop> < order >
 ```
 
 #### C
-Just add the annotation `#pragma uiuc_interchange <order>` before the loop nest to interchange. The loop next indices start from 0. The order must reflect the full depth of the loop nest below of the annotation.
+Just add the annotation `#pragma uiuc_interchange <order>` before the loop nest to interchange. The loop nest indices start from 0. The order must reflect the full depth of the loop nest below of the annotation.
 Example:
 ```
 int main()
