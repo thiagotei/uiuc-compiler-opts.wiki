@@ -1,3 +1,9 @@
+# Rose Installation #
+
+The C/C++ parser's binary (EDG) are not up to date on Rose's website for Mac OS. Thus, these installation steps were taken on Linux systems. Tried to make an script in [spack](https://spack.io) to automate all these steps, but I stumbled upon some problems with auto build scripts (i.e. Fortran compiler wrappers gave weird errors when generating code). I've got pretty close though. Awaiting for the Rose team to provide one since they are in the same lab as the spack came from.
+
+-----
+
 ## Cab@LLNL ##
 
 I recommend [installing spack](https://spack.io). It's quite simple and helps building the packages necessary.
