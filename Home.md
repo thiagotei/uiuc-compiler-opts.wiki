@@ -38,14 +38,15 @@ After build:
 ## How to use the transformations
 -----
 ### Loop Unrolling
+Loop indices in the nest starts from 1.
 Options: `./loopUnroll -rose:unroll:enable_debug`
 
-#### Fortran
+#### Fortran 
 Just add the one of the annotations below just above the loop nest: 
 ```
-!$ uiuc_unroll <factor> <loop> 
-c$ uiuc_unroll <factor> <loop> 
-*$ uiuc_unroll <factor> <loop> 
+!$ uiuc_unroll <loop> <factor>  
+c$ uiuc_unroll <loop> <factor> 
+*$ uiuc_unroll <loop> <factor>
 ```
 #### C
 Just add the annotation `#pragma uiuc_unroll <loop> <factor>` before the loop nest to be unrolled. 
@@ -73,6 +74,7 @@ int main()
 ```
 -----
 ### Loop StripMine
+Loop indices in the nest starts from 1. 
 Options: `./loopStripMine -rose:stripmine:enable_debug`
 
 #### Fortran
@@ -108,6 +110,7 @@ int main()
 ```
 -----
 ### Loop Tiling
+Loop indices in the nest starts from 1. 
 Options: `./loopTiling -rose:tiling:enable_debug`
 
 #### Fortran
@@ -143,15 +146,15 @@ int main()
 ```
 -----
 ### Loop interchange
-
+Loop indices in the nest starts from 0. 
 Options: ./loopInterchange -rose:interchange:enable_debug
 
 #### Fortran
 Just add the one of the annotations below just above the loop nest: 
 ```
-!$ uiuc_interchange <loop> < order >
-c$ uiuc_interchange <loop> < order >
-*$ uiuc_interchange <loop> < order >
+!$ uiuc_interchange < order >
+c$ uiuc_interchange < order >
+*$ uiuc_interchange < order >
 ```
 
 #### C
@@ -163,7 +166,7 @@ int main()
   int m = 10, p = 10, q = 10, c, d, k, sum = 0;
   int first[10][10], second[10][10], multiply[10][10];
 
-#pragma uiuc_interchange 2,3,1
+#pragma uiuc_interchange 1,2,0
     for (c = 0; c < m; c++) {
       for (d = 0; d < q; d++) {
         for (k = 0; k < p; k++) {
