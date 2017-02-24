@@ -1,0 +1,158 @@
+## Cab@LLNL ##
+
+I recommend [installing spack](https://spack.io). It's quite simple and helps building the packages necessary.
+
+  - using boost_version=1.58.0
+  - using gcc_version=5.3.0
+  - `spack install curl`
+  - `spack use curl`
+  - If installation of gcc-${gcc_version} is not working on spack, ignore the following steps:
+     - `spack install gcc@${gcc_version}` (ROSE does not recommends gcc version above 4.8.*, I used with 5.3.0 version anyway.)
+     - `spack compiler add $(spack location -i gcc@${gcc_version})`
+ - `use gcc-${gcc_version}p; spack compiler add gcc`
+ - `spack install autoconf@2.69`
+ - `spack install automake@1.15`
+ - `spack use autoconf@2.69 automake@1.15`
+ -`spack install boost@${boost_version}%gcc@${gcc_version}`
+ - `spack use boost@${boost_version}%gcc@${gcc_version}`
+ - `spack use jdk`
+ - Obtaining and building Rose:
+    - Instructions [about obtaining Rose here.](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
+    - `mkdir rose`
+    - `mkdir rose/obj-gcc@${gcc_version}`
+    - `mkdir rose/rose-install`
+    - `cd rose`
+    - ```git clone https://github.com/rose-compiler/rose src-git```
+    - `cd src-git`
+    - `./build`
+    - `export LD_LIBRARY_PATH=```$(spack location -i jdk)```/jre/lib/amd64/server:$LD_LIBRARY_PATH`
+    - `cd rose/obj-gcc@${gcc_version}`
+    - ```../src-git/configure --prefix=/full/path/to/rose-install%gcc\@${gcc_version}/ --with-boost=$(spack location -i boost@${boost_version}%gcc@${gcc_version}) --disable-boost-version-check```
+
+
+-----
+
+## BlueWaters ##
+
+### New Way ###
+
+I eventually implemented a spack file to install Rose automatically using.
+I used the gcc@4.8.2 that was already installed (see below how to fix spack to use modules in BW):
+
+ - ``` module load gcc/4.8.2; spack compiler find  (to add it to the config file)```
+ - The code is:
+```
+#!python
+from spack import *
+
+class Rose(Package):
+    """A compiler infrastructure to build source-to-source program
+       transformation and analysis tools.
+       (Developed at Lawrence Livermore National Lab)"""
+
+    homepage = "http://rosecompiler.org/"
+    url      = "https://github.com/rose-compiler/rose"
+
+    #version('master', branch='master', git='https://github.com/rose-compiler/edg4x-rose.git')
+    version('0.9.7', tag='v0.9.7', git='https://github.com/rose-compiler/rose.git')
+
+#    patch('add_spack_compiler_recognition.patch')
+
+  #  depends_on("gcc@4.8.2")
+    depends_on("autoconf@2.69%gcc@4.8.2")
+    depends_on("automake@1.14%gcc@4.8.2")
+    depends_on("libtool@2.4%gcc@4.8.2")
+    depends_on("boost@1.54.0%gcc@4.8.2")
+    #depends_on("jdk@8u25-linux-x64%gcc@4.8.2")
+    depends_on("jdk%gcc@4.8.2")
+
+    def install(self, spec, prefix):
+        # Bootstrap with autotools
+        bash = which('bash')
+        bash('build')
+
+        # Configure, compile & install
+        with working_dir('rose-build', create=True):
+            boost = spec['boost']
+
+            configure = Executable('../configure')
+            configure("--prefix=" + prefix,
+                      "--with-boost=" + boost.prefix,
+                      "--disable-boost-version-check")
+            make("install-core")
+
+```
+
+### Original Way ###
+* Using this link http://rosecompiler.org/ROSE_HTML_Reference/installation.html
+* ```module swap PrgEnv-cray PrgEnv-gnu```
+* After installing spack I had problems with the integration of spack and environment-modules.
+   * The variable $MODULEPATH was set correctly by the shell support script, so I needed to add it by hand
+   * ```export MODULEPATH=${SPACK_ROOT}/share/spack/modules/linux-x86_64:… +++the rest of paths```
+* ```spack load curl```
+* ```module load gcc/4.8.2; spack compiler find```  (to add it to the config file, the spack load cannot do it)
+* ```spack install jdk%gcc@4.8.2```
+* ```spack load jdk%gcc@4.8.2```
+* ```spack install automake%gcc@4.8.2```
+* ```spack load automake%gcc@4.8.2```
+* ```spack install autoconf%gcc@4.8.2```
+* ```spack load autoconf%gcc@4.8.2```
+* ```spack install boost@1.53.0%gcc@4.8.2```
+* ```spack load boost@1.53.0%gcc@4.8.2```
+* ```git clone```
+* ```cd src-git; ./build```
+* ```cd ../obj-git; ./configure —with-prefix=/path/to/tools —with-boost=‘get the path from spack find -p boost@1.53.0%gcc@4.8.2'```
+    * ```../src-git/configure --prefix=/scratch/sciteam/santosfa/tools --withboost=/mnt/c/scratch/sciteam/santosfa/spack/opt/spack/linux-x86_64/gcc-4.8.2/boost-1.53.0-skshz7chtlnbrwikrkgwjzvxfnbfvylj```
+    * ```export LD_LIBRARY_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.53.0-dwgvdaz4vknfjdzmzebx3r5y2rto2jbg/lib:/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server```
+    * ```export LD_LIBRARY_PATH=/mnt/a/u/sciteam/santosfa/scratch/tools/build/obj/src/.libs:/opt/java/jdk1.8.0_51/jre/lib/amd64/server```
+* ```make -j4```
+* ```make install```
+
+
+### TroubleShooting ###
+* Problem:
+```
+#!bash
+curl: (60) SSL certificate problem: self signed certificate in certificate chain
+More details here: https://curl.haxx.se/docs/sslcerts.html
+
+```
+
+Solution
+```
+#!python
+    curl_options=['-k']
+    def do_fetch(self, mirror_only=False):
+        # Add our custom curl commandline options
+        tty.msg(
+            "[Gmp] Adding required commandline options to curl " +
+            "before performing fetch: %s" %
+            (self.curl_options))
+        for option in self.curl_options:
+            spack.curl.add_default_arg(option)
+        # Now perform the actual fetch
+        super(Gmp, self).do_fetch(mirror_only)
+```
+
+- Installed using spack
+    - gcc@4.4.7 
+    - Problem in spack file, I had to change the gcc file to not consider the mpc if the version is less than 4.5. However the gcc installation had a problem with binutils. I’m going to use the gcc@4.8.2 that is already installed on BW:
+
+```
+#!python
+      if spec.satisfies("@4.5:"):
+                options = ["--prefix=%s" % prefix, "--libdir=%s/lib64" % prefix,
+                   "--disable-multilib",
+                   "--enable-languages=" + ','.join(enabled_languages),
+                   "--with-mpc=%s" % spec['mpc'].prefix, "--with-mpfr=%s" %
+                   spec['mpfr'].prefix, "--with-gmp=%s" % spec['gmp'].prefix,
+                   "--enable-lto", "--with-quad"]
+        else:
+                options = ["--prefix=%s" % prefix, "--libdir=%s/lib64" % prefix,
+                   "--disable-multilib",
+                   "--enable-languages=" + ','.join(enabled_languages),
+                   "--with-mpfr=%s" %spec['mpfr'].prefix,
+                   "--with-gmp=%s" % spec['gmp'].prefix,
+                   "--enable-lto", "--with-quad"]
+
+```
