@@ -6,7 +6,7 @@ The C/C++ parser's binary (EDG) are not up to date on Rose's website for Mac OS.
 
 ## Cab@LLNL ##
 
-I recommend [installing spack](https://spack.io). It's quite simple and helps building the packages necessary.
+It is recommended [installing spack](https://spack.io). It's quite simple and helps building the packages necessary.
 
   - using boost_version=1.58.0
   - using gcc_version=5.3.0
