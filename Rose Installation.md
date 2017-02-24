@@ -34,6 +34,8 @@ It is recommended [installing spack](https://spack.io). It's quite simple and he
     - `export LD_LIBRARY_PATH=```$(spack location -i jdk)```/jre/lib/amd64/server:$LD_LIBRARY_PATH`
     - `cd rose/obj-gcc@${gcc_version}`
     - ```../src-git/configure --prefix=/full/path/to/rose-install%gcc\@${gcc_version}/ --with-boost=$(spack location -i boost@${boost_version}%gcc@${gcc_version}) --disable-boost-version-check```
+    - `make`
+    - `make install`
 
 
 -----
