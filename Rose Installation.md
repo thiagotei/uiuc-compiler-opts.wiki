@@ -12,10 +12,10 @@ I recommend [installing spack](https://spack.io). It's quite simple and helps bu
   - using gcc_version=5.3.0
   - `spack install curl`
   - `spack use curl`
-  - If installation of gcc-${gcc_version} is not working on spack, ignore the following steps:
+  - If you want to use compilers already installed or if installation of gcc-${gcc_version} is not working on spack, ignore these two steps:
      - `spack install gcc@${gcc_version}` (ROSE does not recommends gcc version above 4.8.*, I used with 5.3.0 version anyway.)
      - `spack compiler add $(spack location -i gcc@${gcc_version})`
- - `use gcc-${gcc_version}p; spack compiler add gcc`
+ - `use gcc-${gcc_version}; spack compiler add gcc`
  - `spack install autoconf@2.69`
  - `spack install automake@1.15`
  - `spack use autoconf@2.69 automake@1.15`
