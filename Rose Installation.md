@@ -6,7 +6,7 @@ The C/C++ parser's binary (EDG) are not up to date on Rose's website for Mac OS.
 
 ## Cab@LLNL ##
 
-It is recommended [installing spack](https://spack.io). It's quite simple and helps building the packages necessary.
+It is recommended [installing spack](https://spack.io). It's quite simple and helps building the packages necessary. Some of the `spack use` statements may be required to be called every time Rose is used. Adding them to the `.profile` or `.bashrc` is somewhat recommended.
 
   - using boost_version=1.58.0
   - using gcc_version=5.3.0
@@ -19,8 +19,9 @@ It is recommended [installing spack](https://spack.io). It's quite simple and he
  - `spack install autoconf@2.69`
  - `spack install automake@1.15`
  - `spack use autoconf@2.69 automake@1.15`
- -`spack install boost@${boost_version}%gcc@${gcc_version}`
+ - `spack install boost@${boost_version}%gcc@${gcc_version}`
  - `spack use boost@${boost_version}%gcc@${gcc_version}`
+ - `spack install jdk`
  - `spack use jdk`
  - Obtaining and building Rose:
     - Instructions [about obtaining Rose here.](http://rosecompiler.org/ROSE_HTML_Reference/installation.html)
