@@ -146,8 +146,10 @@ int main()
 ```
 -----
 ### Loop interchange
-Loop indices in the nest starts from 0. 
-Options: ./loopInterchange -rose:interchange:enable_debug
+Loop indices in the nest starts from 0. Options: ./loopInterchange -rose:interchange:enable_debug
+
+**The current version works correctly only on tightly nested loops!**
+
 
 #### Fortran
 Just add the one of the annotations below just above the loop nest: 
