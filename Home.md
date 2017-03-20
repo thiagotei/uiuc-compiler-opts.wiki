@@ -31,7 +31,7 @@ Example 2 -
 Using a compiler build with spack.
 ```
 spack use gcc@5.3.0
-CC=gcc CXX=gcc cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/tools/rose-install-03172017%gcc@5.3.0_autotools -DBOOST_ROOT=$(spack location -i boost@1.58.0%gcc@5.3.0) ..
+CC=gcc CXX=g++ cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/tools/rose-install-03172017%gcc@5.3.0_autotools -DBOOST_ROOT=$(spack location -i boost@1.58.0%gcc@5.3.0) ..
 ```
 
 In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
