@@ -27,6 +27,13 @@ cd $HOME/rose-dev/build
 cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn ..
 ```
 
+Example 2 -
+Using a compiler build with spack.
+```
+spack use gcc@5.3.0
+CC=gcc CXX=gcc cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/tools/rose-install-03172017%gcc@5.3.0_autotools -DBOOST_ROOT=$(spack location -i boost@1.58.0%gcc@5.3.0) ..
+```
+
 In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 
 ### Compile 
