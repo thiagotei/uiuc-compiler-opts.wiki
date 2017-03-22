@@ -7,6 +7,7 @@ The command to compile and generate executables fast in this case is `make -j 8 
 The tests are being made using the `testFrontEnd`, but they could be also by the `roseCompiler`.
 Ex: ``
 
+-----
 ## Install a new version of Rose ##
 
 *CAB@LLNL + auto tools + gcc@5.3.0 (from spack)*
@@ -23,3 +24,5 @@ Ex: ``
 10. ../src-git-03172017/configure --prefix=/g/g92/thiago/scratch/tools/rose-install-03172017%gcc@5.3.0_autotools --with-boost=$(spack location -i boost@1.58.0%gcc@5.3.0) --disable-boost-version-check --enable-languages=“c cxx fortran”
 11. make -j 4
 12. make install
+
+-----
