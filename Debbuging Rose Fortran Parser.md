@@ -1,11 +1,9 @@
 # Debbuging Rose Fortran Parser #
 
-I'm editing the `src-git-fork-thiago/src/frontend/OpenFortranParser_SAGE_Connection/fortran_support.C`. 
-
-The command to compile and generate executables fast in this case is `make -j 8 && make install-exec` on obj directory.
-
-The tests are being made using the `testFrontEnd`, but they could be also by the `roseCompiler`.
-Ex: ``
+I'm editing the `src-git-fork-thiago/src/frontend/OpenFortranParser_SAGE_Connection/fortran_support.C`.   
+The command to compile and generate executables fast in this case is `make -j 8 && make install-exec` on obj directory.  
+The tests are being made using the `testFrontEnd`, but they could be also by the `roseCompiler`.  
+Ex: `/usr/workspace/wsa/bluenet/thiago/tools/build/rose/obj-git-fork%gcc\@5.3.0/tests/nonsmoke/functional/testFrontEnd -rose:verbose 3 ../ModMPI.f90 -I/opt/mvapich2-gnu-ofa-1.7/include -I../ -c > outputFrontEnd.txt`
 
 -----
 ## Install a new version of Rose ##
