@@ -1,5 +1,6 @@
 # Debbuging Rose Fortran Parser #
 
+I have opened an [issue on Rose repository on GitHub](https://github.com/rose-compiler/rose/issues/16).  
 I'm editing the `src-git-fork-thiago/src/frontend/OpenFortranParser_SAGE_Connection/fortran_support.C`.   
 The command to compile and generate executables fast in this case is `make -j 8 && make install-exec` on obj directory.  
 The tests are being made using the `testFrontEnd`, but they could be also by the `roseCompiler`.  
