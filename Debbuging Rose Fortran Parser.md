@@ -6,6 +6,11 @@ The tests are being made using the `testFrontEnd`, but they could be also by the
 Ex: `/usr/workspace/wsa/bluenet/thiago/tools/build/rose/obj-git-fork%gcc\@5.3.0/tests/nonsmoke/functional/testFrontEnd -rose:verbose 3 ../ModMPI.f90 -I/opt/mvapich2-gnu-ofa-1.7/include -I../ -c > outputFrontEnd.txt`
 
 -----
+Status:
+
+ * 03/22/2017 11:10am: the SymbolTable in Rose parser for the Subroutine `Ghost_Cell_Exchange_Box` on ModMPI.f90 is not finding the `grid` variable anymore. Apparently, the problem is in this `trace_back_through_parent_scopes_lookup_variable_symbol_but_do_not_build_variable` on `fortran_support.C`. It receives the correct pointer to the `SgVariable` of `grid`, but returns NULL. 
+
+-----
 ## Install a new version of Rose ##
 
 *CAB@LLNL + auto tools + gcc@5.3.0 (from spack)*
