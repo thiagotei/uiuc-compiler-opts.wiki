@@ -38,14 +38,19 @@ It is recommended [installing spack](https://spack.io). It's quite simple and he
     - `make`
     - `make install`
 
-Moreover, this can be paste on the a shell script and help:
+Moreover, this can be paste on the a shell script and help.
+This avoid the boost and jvm to be on the PATH and LIBRARY_PATH.
 ```
 #!/bin/bash
 
 boost_v=boost@1.53.0%gcc@4.4.7
-#spack use jdk
-LDFLAGS="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(spack location -i ${boost_v})/lib"  LIBS_WITH_RPATH="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(spack location -i ${boost_v})/lib" \
+
+JAVA_HOME="$(spack location -i jdk)" \
+LDFLAGS="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(spack location -i ${boost_v})/lib" \
+LIBS_WITH_RPATH="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(spack location -i ${boost_v})/lib" \
     ../src-git-fork-thiago/configure --prefix=/g/g92/thiago/scratch/tools/rose-install-fork\%gcc@4.4.7 --with-boost=$(spack location -i ${boost_v}) --disable-boost-version-check --enable-languages="c c++ fortran binaries"
+
+make -j4 JAVA_JVM_LINK="-Wl,-rpath,/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server -ljvm"
 ```
 
 -----
