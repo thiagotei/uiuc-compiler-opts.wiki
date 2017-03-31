@@ -50,7 +50,9 @@ LDFLAGS="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(s
 LIBS_WITH_RPATH="-Wl,-rpath,$(spack location -i jdk)/jre/lib/amd64/server -Wl,-rpath,$(spack location -i ${boost_v})/lib" \
     ../src-git-fork-thiago/configure --prefix=/g/g92/thiago/scratch/tools/rose-install-fork\%gcc@4.4.7 --with-boost=$(spack location -i ${boost_v}) --disable-boost-version-check --enable-languages="c c++ fortran binaries"
 
-make -j4 JAVA_JVM_LINK="-Wl,-rpath,/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server -ljvm"
+make -j4 JAVA_JVM_LINK="-Wl,-rpath,/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server -[L/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/jdk-8u77-linux-x64-eqljub5l3poe75o63bpjv7hxxofjr7qw/jre/lib/amd64/server -ljvm"
+
+# Maybe i can try this: use the `-Wl,-rpath -Wl,LIBDIR' linker flag
 ```
 
 -----
