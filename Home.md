@@ -18,7 +18,9 @@ $ git clone https://thiagotei@bitbucket.org/thiagotei/rose-dev.git/wiki
 The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```<path>/lib``` and
 includes are ```<path>/include```. 
 
-Avoid adding libraries to `LD_LIBRARY_PATH`, this way cmake will generate the appropriate absolute paths to libraries on the path. Or even better use this `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library (I havent tested it!) .
+DO NOT add libraries (Boost and Rose) to `LD_LIBRARY_PATH`, this way cmake will generate the appropriate absolute paths to these libraries. 
+The option of using `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library does not work.
+
 
 ```
 cmake -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
