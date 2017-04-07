@@ -65,7 +65,98 @@ TODO:
   - try BOOST_LDFLAGS instead of LDFLAGS - this way I think it solves the problem of librose.so not have the rpath for boost;
   - try no LIBS_WITH_RPATH and see whether the LDFLAGS (BOOST_LDFLAGS) are enough;
 -----
+## Installing with spack ##
 
+
+The current script that I am using is:
+```python
+from spack import *
+import os
+
+class Rose(Package):
+    """A compiler infrastructure to build source-to-source program
+       transformation and analysis tools.
+       (Developed at Lawrence Livermore National Lab)"""
+
+    homepage = "http://rosecompiler.org/"
+    url      = "https://github.com/rose-compiler/rose"
+
+    version('0.9.7', 'e14ce5250078df4b09f4f40559d46c75')
+    version('0.9.8', commit='5e9a2e22eeeb5584ad9005bd0fdc4bcc1cf38cfe', git='https://github.com/rose-compiler/rose.git')
+    version('master', branch='master', git='https://github.com/rose-compiler/rose.git')
+
+  #  patch('add_spack_compiler_recognition.patch')
+
+    depends_on("autoconf@2.69:", type='build')
+    depends_on("automake@1.14:", type='build')
+    depends_on("libtool@2.4:", type='build')
+    depends_on("boost@1.53.0:1.58.0")
+    depends_on("jdk@8u25-linux-x64:")
+
+    def install(self, spec, prefix):
+        # Bootstrap with autotools
+        bash = which('bash')
+        bash('build')
+
+        # Configure, compile & install
+        with working_dir('rose-build', create=True):
+            boost = spec['boost']
+            java = spec['jdk']
+
+            configure = Executable('../configure')
+            configure("--prefix=" + prefix,
+                      "--with-boost=" + boost.prefix,
+                      #"--with-gfortran=" +os.path.basename(spack_fc), # env['FC'],
+                      "--with-gfortran=" + env['FC'],
+                      "--disable-boost-version-check",
+                      "JAVA_HOME="+java.prefix,
+                      'JAVA_JVM_LINK=-Wl,-rpath,'+java.prefix+'/jre/lib/amd64/server -ljvm')
+
+            make('JAVA_JVM_LINK="-Wl,-rpath,'+java.prefix+'/jre/lib/amd64/server -L'+java.prefix+'/jre/lib/amd64/server -ljvm" install')
+```
+
+The process:
+
+  - `spack install rose@0.9.8%gcc@4.4.7^boost@1.54.0%gcc@4.4.7`
+  - It crashes!
+  - `spack env  rose@0.9.8%gcc@4.4.7^boost@1.54.0%gcc@4.4.7 bash`
+  - `. /usr/workspace/wsa/bluenet/thiago/spack/share/spack/setup-env.sh`
+  - `spack cd rose@0.9.8%gcc@4.4.7^boost@1.54.0%gcc@4.4.7`
+  - `cd rose_build`
+  - `jdk_version=jdk@8u92-linux-x64%gcc@4.4.7`
+  - `make -j16 JAVA_JVM_LINK="-Wl,-rpath,$(spack location -i ${jdk_version})/jre/lib/amd64/server  -L$(spack location -i ${jdk_version})/jre/lib/amd64/server  -ljvm" `
+  - It passes!
+
+The problems:
+
+  - Needs to use `spack purge -d` to clean the cache. The cache has tar.gz of the git clone without the .git dir. The 
+.git is needed during the configuration.
+  - The fortran path that I give is the wrapper. I think the right way is passing the real path. I don't know how to get the path.
+  -  It's not finishing since it stops with the error:
+
+```
+make[3]: Entering directory '/tmp/thiago/spack-stage/spack-stage-PtMMO3/rose/rose-build/src'
+  CXX      dummyCppFileForLibrose.lo
+  CXX      rose_config-rose-config.o
+  CXX      testRoseLib.o
+  CXXLD    librose.la
+  CXXLD    rose-config
+  CXXLD    testSharedRoseLib
+g++: install: No such file or directory
+make[3]: *** [testSharedRoseLib] Error 1
+make[3]: *** Waiting for unfinished jobs....
+g++: install: No such file or directory
+make[3]: *** [rose-config] Error 1
+make[3]: Leaving directory '/tmp/thiago/spack-stage/spack-stage-PtMMO3/rose/rose-build/src'
+make[2]: *** [all-recursive] Error 1
+make[2]: Leaving directory '/tmp/thiago/spack-stage/spack-stage-PtMMO3/rose/rose-build/src'
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory '/tmp/thiago/spack-stage/spack-stage-PtMMO3/rose/rose-build'
+make: *** [all] Error 2
+
+```
+
+-----
 ## BlueWaters ##
 
 ### New Way ###
@@ -75,8 +166,7 @@ I used the gcc@4.8.2 that was already installed (see below how to fix spack to u
 
  - ``` module load gcc/4.8.2; spack compiler find  (to add it to the config file)```
  - The code is:
-```
-#!python
+```python
 from spack import *
 
 class Rose(Package):
