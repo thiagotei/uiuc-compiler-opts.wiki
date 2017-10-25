@@ -86,6 +86,40 @@ int main()
 }
 ```
 -----
+### Loop UnrollAndJam
+Loop indices in the nest starts from 1.
+Options: `./loopUnrollAndJam -rose:unrollandjam:enable_debug -rose:unrollandjam:no_fringe`
+
+#### Fortran 
+Just add the one of the annotations below just above the loop nest: 
+```
+!$ uiuc_unrollandjam <loop> <factor>  
+c$ uiuc_unrollandjam <loop> <factor> 
+*$ uiuc_unrollandjam <loop> <factor>
+```
+#### C
+Just add the annotation `#pragma uiuc_unrollandjam <loop> <factor>` before the loop nest to be unrolled and jammed.
+It is used for outer loops. Because of inconsistency in Rose the loops must have brackets. 
+Example unrolling the 2nd loop (index variable d) 3 times:
+
+```
+int main()
+{
+  int m = 10, p = 10, q = 10, c, d, k, sum = 0;
+  int first[10][10], second[10][10], multiply[10][10];
+
+#pragma uiuc_unrollandjam 2 3
+    for (c = 0; c < m; c++) {
+      for (d = 0; d < q; d++) {
+        for (k = 0; k < p; k++) {
+          multiply[c][d] += first[c][k]*second[k][d];
+        }
+      }
+    }
+   return 0;
+}
+```
+-----
 ### Loop StripMine
 Loop indices in the nest starts from 1. 
 Options: `./loopStripMine -rose:stripmine:enable_debug`
