@@ -230,3 +230,11 @@ int main()
 }
 ```
 -----
+### Generate AST dot and pdf figures
+
+```
+/usr/workspace/wsa/bluenet/thiago/tools/build/rose/obj-git-fork%gcc@4.4.7/exampleTranslators/DOTGenerator/dotGeneratorWholeASTGraph mm.c
+```
+```
+dot -Tpdf mm_nobracks.c_AST.dot  -o mm_nobracks_AST.pdf
+```
