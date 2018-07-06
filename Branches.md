@@ -24,7 +24,7 @@ dependencies.
 
 * Interchange: 
 
-* Distribute: this was originally to distribute only inner loops. It creates new loops to all independent statements.
+* Distribute: this was originally to distribute only inner loops. It creates new loops to all independent statements. the parameters are `targetLevel`, and it starts from 1.
 
 * Unroll and Jam:
 
