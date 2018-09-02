@@ -233,7 +233,7 @@ int main()
 ```
 -----
 ### Loop Invariant Code Motion
-I have implemented a LICM for C/C++ that is being tested on Kripked.
+I have implemented a LICM for C/C++ that is being tested on Kripke.
 
 #### C
 Just add the annotation `#pragma uiuc_licm` before the loop nest to.
