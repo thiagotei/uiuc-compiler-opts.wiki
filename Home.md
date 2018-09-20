@@ -23,9 +23,14 @@ includes are ```<path>/include```.
 DO NOT add libraries (Boost and Rose) to `LD_LIBRARY_PATH`, this way cmake will generate the appropriate absolute paths to these libraries. 
 The option of using `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library does not work.
 
-
 ```
 cmake -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
+```
+
+You might also need, depending on how Rose is installed, to put java library in the `LD_LIBRARY_PATH`.
+For instance:
+```
+export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server:$LD_LIBRARY_PATH
 ```
 
 Example:
