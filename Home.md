@@ -1,8 +1,8 @@
 # Welcome
 
-[Instructions to Install Rose](https://bitbucket.org/thiagotei/rose-dev/wiki/Rose%20Installation).
+[Instructions to Install Rose](Rose Installation).
 
-[Experiences and Reports with Rose](https://bitbucket.org/thiagotei/rose-dev/wiki/Experiences%20and%20Reports).
+[Experiences and Reports with Rose](Experiences and Reports).
 
 [Information about the special branches](Branches).
 
