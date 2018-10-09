@@ -14,7 +14,7 @@ Go ahead and try:
 $ git clone https://thiagotei@bitbucket.org/thiagotei/rose-dev.git/wiki
 ```
 
-## How to build and compile
+## How to build, compile and install
 
 ### Build
 The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```<path>/lib``` and
@@ -24,7 +24,7 @@ DO NOT add libraries (Boost and Rose) to `LD_LIBRARY_PATH`, this way cmake will 
 The option of using `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library does not work.
 
 ```
-cmake -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
+cmake -DCMAKE_INSTALL_PREFIX=<default /usr/local> -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
 ```
 
 You might also need, depending on how Rose is installed, to put java library in the `LD_LIBRARY_PATH`.
@@ -49,11 +49,15 @@ CC=gcc CXX=g++ cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/tools/rose-in
 
 In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 
-### Compile 
+### Compile and Install
 
 After build:
 
 ```make``` or ```make VERBOSE=1``` to see detailed compilation.
+
+Then install:
+
+```make install```
 
 ## How to use the transformations
 -----
