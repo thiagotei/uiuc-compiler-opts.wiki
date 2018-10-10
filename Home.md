@@ -11,7 +11,7 @@ Welcome to your wiki! This is the default page we've installed for your convenie
 Go ahead and try:
 
 ```
-$ git clone https://thiagotei@bitbucket.org/thiagotei/rose-dev.git/wiki
+$ git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git/wiki
 ```
 
 ## How to build, compile and install
@@ -24,7 +24,7 @@ DO NOT add libraries (Boost and Rose) to `LD_LIBRARY_PATH`, this way cmake will 
 The option of using `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library does not work.
 
 ```
-cmake -DCMAKE_INSTALL_PREFIX=<default /usr/local> -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to rose-dev dir>
+cmake -DCMAKE_INSTALL_PREFIX=<default /usr/local> -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to uiuc-compiler-opts  dir>
 ```
 
 You might also need, depending on how Rose is installed, to put java library in the `LD_LIBRARY_PATH`.
@@ -35,9 +35,10 @@ export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server:$LD_LIBRA
 
 Example:
 ```
-mkdir $HOME/rose-dev/build
-cd $HOME/rose-dev/build
-cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn ..
+mkdir -p $HOME/uiuc-compiler-opts/{build, install}
+git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git
+cd $HOME/uiuc-compiler-opts/build
+cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn -DCMAKE_INSTALL_PREFIX=$HOME/uiuc-compiler-opts/install ..
 ```
 
 Example 2 -
