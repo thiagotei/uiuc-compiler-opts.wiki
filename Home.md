@@ -61,6 +61,13 @@ These packages are all installed through the PoCC project vs `1.1`.
 4. `export CC=gcc-4.9 `
 5. `export CXX=gxx-4.9`
 6. `cd pocc-1.1;./install.sh`
+7. The `candl` project inside `pocc-1.1/analyzers/candl` must be patched:
+    1. Download the patch from here.
+    2. `cd pocc-1.1/analyzers/candy`
+    3. `patch  -p1 -i <path to the patch file>`
+    4. `make install`
+8. Build again uiuc-compiler-opts by adding the variable `-DPOCC_ROOT=<path to pocc-1.1>` to `cmake` command line along with the others presented before.
+9. Follow the compilation and installation steps.
 
 ### Compile and Install
 
