@@ -50,6 +50,18 @@ CC=gcc CXX=g++ cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/tools/rose-in
 
 In order to debug the boost library ```-DBoost_DEBUG=ON``` can be used.
 
+### Build the Lore optimizations
+
+The Lore optimizations require many other packages installed.
+These packages are all installed through the PoCC project vs `1.1`.
+
+1. Download PoCC 1.1 from [sourceforge](https://sourceforge.net/projects/pocc/files/old_versions/)
+2. Install `gcc-4.*` (`apt-get install gcc-4.9 g++-4.9 uuid-dev`)
+3. Untar `pocc-1.1-full.tar.gz`
+4. `export CC=gcc-4.9 `
+5. `export CXX=gxx-4.9`
+6. `cd pocc-1.1;./install.sh`
+
 ### Compile and Install
 
 After build:
