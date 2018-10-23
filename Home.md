@@ -67,6 +67,7 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
     3. `patch  -p1 -i <path to the patch file>`
     4. `make install`
 8. Build again uiuc-compiler-opts by adding the variable `-DPOCC_ROOT=<path to pocc-1.1>` to `cmake` command line along with the others presented before.
+   Example: `-DPOCC_ROOT=/home/thiago/Documents/pocc/pocc-1.1`
 9. Follow the compilation and installation steps.
 
 ### Compile and Install
