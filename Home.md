@@ -13,7 +13,7 @@ Go ahead and try:
 ```
 $ git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git/wiki
 ```
-
+-----
 ## How to build, compile and install
 
 ### Build
@@ -79,8 +79,9 @@ Then install:
 
 ```make install```
 
-## How to use the transformations
 -----
+## How to use the transformations
+
 ### Loop Unrolling
 Loop indices in the nest starts from 1.
 Options: `./loopUnroll -rose:unroll:enable_debug`
