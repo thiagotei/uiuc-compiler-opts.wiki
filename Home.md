@@ -43,7 +43,7 @@ Example:
 mkdir -p $HOME/uiuc-compiler-opts/{build, install}
 git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git $HOME/uiuc-compiler-opts/src-git
 cd $HOME/uiuc-compiler-opts/build
-cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn -DCMAKE_INSTALL_PREFIX=$HOME/uiuc-compiler-opts/install ..
+cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn -DCMAKE_INSTALL_PREFIX=$HOME/uiuc-compiler-opts/install ../src-git
 ```
 
 Example 2 -
@@ -67,7 +67,7 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
 5. `export CXX=gxx-4.9`
 6. `cd pocc-1.1;./install.sh`
 7. The `candl` project inside `pocc-1.1/analyzers/candl` must be patched:
-    1. Download the patch from [pocc-1.1-candl-0.6.2.patch](https://bitbucket.org/thiagotei/uiuc-compiler-opts/src/master/pocc-1.1-candl-0.6.2.patch).
+    1. Download the patch file [pocc-1.1-candl-0.6.2.patch](https://bitbucket.org/thiagotei/uiuc-compiler-opts/src/master/pocc-1.1-candl-0.6.2.patch).
     2. `cd pocc-1.1/analyzers/candy`
     3. `patch  -p1 -i <path to the patch file>`
     4. `make install`
