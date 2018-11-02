@@ -24,11 +24,16 @@ DO NOT add libraries (Boost and Rose) to `LD_LIBRARY_PATH`, this way cmake will 
 The option of using `-DBoost_NO_SYSTEM_PATHS=ON` for Boost library does not work.
 
 ```
-cmake -DCMAKE_INSTALL_PREFIX=<default /usr/local> -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to uiuc-compiler-opts  dir>
+cmake -DCMAKE_INSTALL_PREFIX=<default /usr/local> -DROSE_PATH=<rose-path> -DBOOST_ROOT=<boost-path> <path to uiuc-compiler-opts src dir>
 ```
 
-You might also need, depending on how Rose is installed, to put java library in the `LD_LIBRARY_PATH`.
+If Rose installation includes the Fortran frontend, it is necessary to add the java `libjvm.so` to the path.
+It is recommended to add the variable `-DJRE_ROOT=<path to libjvm>` to the `cmake` command line.  
 For instance:
+```
+cmake <the others already mentioned> -DJRE_ROOT=/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server 
+```
+Or put it in `LD_LIBRARY_PATH` for every terminal that you use:
 ```
 export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server:$LD_LIBRARY_PATH
 ```
@@ -36,7 +41,7 @@ export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server:$LD_LIBRA
 Example:
 ```
 mkdir -p $HOME/uiuc-compiler-opts/{build, install}
-git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git
+git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git $HOME/uiuc-compiler-opts/src-git
 cd $HOME/uiuc-compiler-opts/build
 cmake -DROSE_PATH=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/rose-0.9.7-liohtdx2kzvtroo5myaav7n6uxt64u34 -DBOOST_ROOT=/usr/workspace/wsa/bluenet/thiago/spack/opt/spack/chaos_5_x86_64_ib/gcc-4.4.7/boost-1.54.0-6qgaiz54p56azkpjpzeqmvedlfm4cirn -DCMAKE_INSTALL_PREFIX=$HOME/uiuc-compiler-opts/install ..
 ```
