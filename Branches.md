@@ -1,8 +1,8 @@
 ---
-## addLori Branch ##
+## addLore Branch ##
 
-I am trying to put the Lori dependency based on polyopt in my optimizations.
-This branch is based on this project https://bitbucket.org/thiagotei/lorirose-dev .
+I am trying to put the Lore dependency based on polyopt in my optimizations.
+This branch is based on this project https://bitbucket.org/thiagotei/lorerose-dev .
 
 Important:
 
@@ -14,9 +14,9 @@ To compile in gienah use:
 CXX=g++-4.8 CC=gcc-4.8 cmake -DROSE_PATH=/shared/rose_04242017/install ..
 ```
 
-### Lori Optimizations
+### Lore Optimizations
 
-The good thing about the Lori optimizations is that they have dependency check (except unroll).
+The good thing about the Lore optimizations is that they have dependency check (except unroll).
 In order to have this, I have to add the pragmas `scope` and `endscope` to the code region before checking 
 dependencies.
 
