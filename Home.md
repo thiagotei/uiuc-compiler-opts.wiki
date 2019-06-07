@@ -64,7 +64,7 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
 2. Install `gcc-4.*` (`apt-get install gcc-4.9 g++-4.9 uuid-dev`)
 3. Untar `pocc-1.1-full.tar.gz`
 4. `export CC=gcc-4.9 `
-5. `export CXX=gxx-4.9`
+5. `export CXX=g++-4.9`
 6. `cd pocc-1.1;./install.sh`
 7. The `candl` project inside `pocc-1.1/analyzers/candl` must be patched:
     1. Download the patch file [pocc-1.1-candl-0.6.2.patch](https://bitbucket.org/thiagotei/uiuc-compiler-opts/src/master/pocc-1.1-candl-0.6.2.patch).
