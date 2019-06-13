@@ -77,7 +77,7 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
 
 #### Building on `sadr` machine
 ```
-CC=gcc-4.8 CXX=g++-4.8 cmake -DCMAKE_INSTALL_PREFIX=/home/phaosaw2/uiuc-compiler-opts/install -DROSE_PATH=/shared/rose_08202018/install -DBOOST_ROOT=/shared/boost_1_53_0_build/ -DPOCC_ROOT=/shared/pocc/pocc-1.1/ ../srcgit
+CC=gcc-4.8 CXX=g++-4.8 cmake -DCMAKE_INSTALL_PREFIX=<install-path> -DROSE_PATH=/shared/rose_08202018/install -DBOOST_ROOT=/shared/boost_1_53_0_build/ -DPOCC_ROOT=/shared/pocc/pocc-1.1/ ../srcgit
 ```
 ### Compile and Install
 
