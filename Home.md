@@ -89,6 +89,15 @@ Then install:
 
 ```make install```
 
+
+### Problem with dynamic lib transitive dependencies on newer systems
+
+One way to avoid setting up ```LD_LIBRARY_PATH``` for libraries used by Rose was to
+put their path on RPATH, but that does not work anymore on newer systems.
+
+Problem described [here](https://stackoverflow.com/questions/47117443/dynamic-linking-with-rpath-not-working-under-ubuntu-17-10), [here](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/1737608), and [here](https://stackoverflow.com/questions/52018092/how-to-set-rpath-and-runpath-with-gcc-ld). 
+
+
 -----
 ## How to use the transformations
 
