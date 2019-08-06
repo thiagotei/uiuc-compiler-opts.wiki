@@ -95,6 +95,8 @@ Then install:
 One way to avoid setting up ```LD_LIBRARY_PATH``` for libraries used by Rose was to
 put their path on RPATH, but that does not work anymore on newer systems.
 
+Solution: Put the paths on ```LD_LIBRARY_PATH``` or make the linker use the previous behavior by adding ```SET(CMAKE_EXE_LINKER_FLAGS "-Wl,--disable-new-dtags")``` to the CMakeLists.txt
+
 Problem described [here](https://stackoverflow.com/questions/47117443/dynamic-linking-with-rpath-not-working-under-ubuntu-17-10), [here](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/1737608), and [here](https://stackoverflow.com/questions/52018092/how-to-set-rpath-and-runpath-with-gcc-ld). 
 
 
