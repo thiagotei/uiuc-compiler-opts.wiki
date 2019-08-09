@@ -70,7 +70,7 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
     1. Download the patch file [pocc-1.1-candl-0.6.2.patch](https://bitbucket.org/thiagotei/uiuc-compiler-opts/src/master/pocc-1.1-candl-0.6.2.patch).
     2. `cd pocc-1.1/analyzers/candl`
     3. `patch  -p1 -i <path to the patch file> (ex: ../../../src-git/pocc-1.1-candl-0.6.2.patch)`
-    4. `make install (I had to do this inside pocc-1.1/analyzers/candl; last time I tried)` 
+    4. `make install (inside pocc-1.1/analyzers/candl)` 
 8. Build again uiuc-compiler-opts by adding the variable `-DPOCC_ROOT=<path to pocc-1.1>` to `cmake` command line along with the others presented before.
    Example: `-DPOCC_ROOT=/home/thiago/Documents/pocc/pocc-1.1`
 9. Follow the compilation and installation steps.
@@ -81,6 +81,10 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
 
 Installed [Rose](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu),
 Boost 1.58.0 using spack, used system's `gcc 7.4.0`.
+
+Installing `pocc-1.1`:
+
+1. Had to move the `gcd` and `lcm` function definitions from `optimizers/pluto/src/math_support.c` to `optimizers/pluto/src/include/pluto/math_support.h` (put `gcd` before `lcm`) because of the inline.
 
 ```
 cmake -DCMAKE_INSTALL_PREFIX=../install -DROSE_PATH=/home/tteixei2/rose/install -DBOOST_ROOT=/home/tteixei2/spack/opt/spack/linux-ubuntu18.04-x86_64/gcc-7.4.0/boost-1.58.0-ysmko4onhzgsw6k6jj7zg6obotn7tt5u ../src
