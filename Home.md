@@ -75,7 +75,18 @@ These packages are all installed through the PoCC project vs `1.1`, which needs 
    Example: `-DPOCC_ROOT=/home/thiago/Documents/pocc/pocc-1.1`
 9. Follow the compilation and installation steps.
 
-#### Building on `sadr` machine
+#### Building on`sadr` machine
+
+##### New (Ubuntu 18.04)
+
+Installed [Rose](https://github.com/rose-compiler/rose/wiki/Step-by-step-installation-on-Ubuntu),
+Boost 1.58.0 using spack, used system's `gcc 7.4.0`.
+
+```
+cmake -DCMAKE_INSTALL_PREFIX=../install -DROSE_PATH=/home/tteixei2/rose/install -DBOOST_ROOT=/home/tteixei2/spack/opt/spack/linux-ubuntu18.04-x86_64/gcc-7.4.0/boost-1.58.0-ysmko4onhzgsw6k6jj7zg6obotn7tt5u ../src
+```
+
+##### Old (Ubuntu 16.04)
 ```
 CC=gcc-4.8 CXX=g++-4.8 cmake -DCMAKE_INSTALL_PREFIX=<install-path> -DROSE_PATH=/shared/rose_08202018/install -DBOOST_ROOT=/shared/boost_1_53_0_build/ -DPOCC_ROOT=/shared/pocc/pocc-1.1/ ../srcgit
 ```
