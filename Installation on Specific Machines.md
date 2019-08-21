@@ -19,7 +19,7 @@ Build Uiuc-compiler-opts:
 ```
 cmake -DCMAKE_INSTALL_PREFIX=../install -DROSE_PATH=/home/tteixei2/rose/install -DPOCC_ROOT=/home/tteixei2/pocc-1.1 ../src
 ```
-
+-----
 #### Building on `sadr` machine
 
 ##### New (Ubuntu 18.04)
