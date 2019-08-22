@@ -16,6 +16,10 @@ $ git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git/wiki
 -----
 ## How to build, compile and install
 
+### Requirements
+
+On Ubuntu install the following packages: `libgmp-dev uuid-dev`
+
 ### Build
 The variables ```ROSE_PATH``` and ```BOOST_ROOT``` must be set. Assuming that the libs are on the ```<path>/lib``` and
 includes are ```<path>/include```. 
