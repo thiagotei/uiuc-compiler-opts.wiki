@@ -6,13 +6,6 @@
 
 [Information about the special branches](Branches).
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
-
-Go ahead and try:
-
-```
-$ git clone git@bitbucket.org:thiagotei/uiuc-compiler-opts.git/wiki
-```
 -----
 ## How to build, compile and install
 
