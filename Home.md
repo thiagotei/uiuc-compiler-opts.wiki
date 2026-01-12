@@ -1,10 +1,10 @@
 # Welcome
 
-[Instructions to Install Rose](Rose Installation).
+[Instructions to Install Rose](Rose-Installation)
 
-[Experiences and Reports with Rose](Experiences and Reports).
+[Experiences and Reports with Rose](Experiences-and-Reports)
 
-[Information about the special branches](Branches).
+[Information about the special branches](Branches)
 
 -----
 ## How to build, compile and install
